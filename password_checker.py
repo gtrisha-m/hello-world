@@ -1,30 +1,33 @@
-password = input("Enter a password: ")
+import tkinter as tk
 
-has_number = False
-has_upper = False
-has_symbol = False
+def check():
+    password = entry.get()
+    score = 0
+    if len(password) >= 8:
+        score += 1
+    if any(c.isdigit() for c in password):
+        score += 1
+    if any(c.isupper() for c in password):
+        score += 1
+    if any(not c.isalnum() for c in password):
+        score += 1
 
-for ch in password:
-    if ch.isdigit():
-        has_number = True
-    elif ch.isupper():
-        has_upper = True
-    elif not ch.isalnum():
-        has_symbol = True
+    if score <= 1:
+        result.config(text="Weak")
+    elif score <= 3:
+        result.config(text="Medium")
+    else:
+        result.config(text="Strong!")
 
-score = 0
-if len(password) >= 8:
-    score += 1
-if has_number:
-    score += 1
-if has_upper:
-    score += 1
-if has_symbol:
-    score += 1
+window = tk.Tk()
+window.title("Password Checker")
+window.geometry("300x160")
 
-if score <= 1:
-    print("Weak")
-elif score <= 3:
-    print("Medium")
-else:
-    print("Strong!")
+tk.Label(window, text="Enter a password:").pack(pady=8)
+entry = tk.Entry(window, width=30)
+entry.pack()
+tk.Button(window, text="Check", command=check).pack(pady=8)
+result = tk.Label(window, text="")
+result.pack()
+
+window.mainloop()
